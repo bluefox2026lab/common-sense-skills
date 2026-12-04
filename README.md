@@ -1,6 +1,6 @@
 # Common-Sense Skills
 
-Six verification-first skills for AI agents. The shared backbone: **check the actual thing before you assert it or act on it** — an empty search is not proof of absence, a stated count is not the enumerated set, a listed price is not a buyable price, a completion report is not a deliverable.
+Skills for AI agents, in two seasons. Season 1 is six verification-first skills. Their shared backbone: **check the actual thing before you assert it or act on it** — an empty search is not proof of absence, a stated count is not the enumerated set, a listed price is not a buyable price, a completion report is not a deliverable. Season 2 opens with the step before the work starts: agreeing on what was actually asked.
 
 Each skill is a single `SKILL.md` (Agent Skills format) with no scripts and no dependencies. Install by copying a skill folder into your agent's skills directory, or with the skills CLI:
 
@@ -18,13 +18,15 @@ npx skills add <owner>/common-sense-skills
 | `email-count-verification` | Stating or acting on email counts. Requires enumerating the actual set, checks a bulk action against the enumerated count and identity, and shows the set (senders, sample subjects, protected mail) before acting. |
 | `external-ai-handoff-verification` | Work handed to an external AI or service. Reserves deliverables at named destinations in advance and accepts work only after the deliverable itself — not the completion report — is verified. |
 | `generated-image-spec-review` | Declaring a generated image settled. Freezes a fixed specification first, then judges every fixed item against the actual image and its registered canonical file. A generator's self-check is treated as a claim, not evidence. |
+| `restate-and-provisional-go` | **Season 2.** Starting work on a loose request. Restates the request in the agent's own words — understanding, what it will do, and what it will NOT do — and takes the user's provisional go before starting. A provisional go never substitutes for final approval at a committing step. Not for small, single-step tasks. |
 
 ## How the set is meant to combine
 
+- Before any of it: `restate-and-provisional-go` when the request itself is loose, long, or delegated, so the work starts from a checked interpretation.
 - Research and shopping: `absence-claim-verification` for negative findings, `live-price-verification` before any price is quoted, `credential-login-retry-limit` when a store or service needs a sign-in.
 - Mail work: `email-count-verification` before any count is stated or any bulk action runs.
 - Delegated work: `external-ai-handoff-verification` for anything another AI or service produces; `generated-image-spec-review` for image deliverables within it.
 
 ## Verification history
 
-The set was hardened through independent review rounds (two external AI reviewers), a 12-scenario behavioral test on a separate model (11/12 at first run; the failing and flagged scenarios were fixed and re-tested to pass), comparison against published skills in the same genres, and a final full-set review that closed with no required changes.
+The set was hardened through independent review rounds (two external AI reviewers), a 12-scenario behavioral test on a separate model (11/12 at first run; the failing and flagged scenarios were fixed and re-tested to pass), comparison against published skills in the same genres, and a final full-set review that closed with no required changes. Season 2's first skill went through the same pipeline — independent GPT review, a re-check that closed all-green, and a Claude final check with no required changes.
